@@ -4,8 +4,6 @@ __pycache__/
 *.pyc
 
 media/
-static/
-static_root/
 
 venv/
 env/
