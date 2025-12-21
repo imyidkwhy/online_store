@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %} {{product.title}} {% endblock %}
+
+{% block content%}
+
+<header>
+    <nav class="navbar bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand text-light" href="/">Online Shop</a>
+        </div>
+    </nav>
+</header>
+<div class="card mb-3, d-flex align-items-center">
+    <div class="card-body">
+        <img src="{{product.image.url}}" alt="" class="card-img-top"
+            style="width: 630px; height: 630px; border: 1px solid;">
+        <h5 class="card-title">{{product.title}}</h5>
+        <p class="card-title">category: {{product.category}}</p>
+        <p class="card-text">{{product.description}}</p>
+        <p class="card-text">price: {{product.price}}$</p>
+        <a class=" btn btn-success" hx-post="{% url 'buy_product' product.pk %}" hx-target="#modal-placeholder"
+            hx-swap="innerHTML">Buy</a>
+    </div>
+</div>
+{% endblock %}

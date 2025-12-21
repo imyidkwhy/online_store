@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}
+Products
+{% endblock %}
+{% block content %}
+{% include "fragments/navbar.html" %}
+<div class="container"
+    style="display: flex; flex-direction: row; gap: 3rem; flex-wrap: wrap; justify-content: center; padding-top: 10px;">
+
+    {% for product in products %}
+    <div class="card" , style="width: 250px;">
+        <img src="{{ product.image.url }}" alt="" style="height: 275px; width: 250px;" class="card-img-top border">
+        <div class="card-body">
+            <h5 class="card-title">{{product.title}} </h5>
+            <p class="card-title">{{product.description}}</з>
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">category: {{product.category}}</li>
+            <li class="list-group-item">price: {{product.price}}$</li>
+        </ul>
+        <div class="card-body">
+            <a href="#" class="card-link">
+                <a href="{% url 'single_product' slug=product.slug %}" class="btn btn-primary ml-6 ">view details</a>
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
